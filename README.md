@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="resources/Company/Github/banner-github-1280x640-Final.jpg" alt="HyperQuant Media" width="900" />
+<img src="resources/Company/GitHub/banner-github-Final-1280x640.jpg" alt="HyperQuant Media" width="900" />
 
 # HyperQuant Media LLP
 
