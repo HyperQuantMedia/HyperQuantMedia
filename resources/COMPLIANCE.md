@@ -29,6 +29,24 @@ distance from it.
 added to Afterglow, Warpgate, Polaris, DocuTale and Veins of Nexus. Eight of ten icon subjects now
 carry a complete nine-rung ladder.
 
+**Added 2026-08-26:** the Compendium ladder (29 files, generated from the 1254 master).
+Nine of eleven icon subjects now carry a complete nine-rung ladder. The counts in the table
+above predate this and the Pulsar ladder; they have not been re-audited.
+
+**Moved 2026-08-26:** Pulsar's eight candidate marks (`HQM-Pulsar-v1-beacon` …
+`-v8-fusion_512x512.png`) went to `HQM-Pulsar/resources/`, and the variants stress sheet to
+that repo's gitignored scratchpad. Candidate piles live in the product repo -- HQM-Polaris
+keeps `HQM-Polaris-V1…V12.png` and HQM-Warpgate keeps `icon-real-v1…v8.png` -- while this
+common space holds the selected `-Final` ladder only. Pulsar was the one folder breaking
+that, and the sheet was never an asset in the first place.
+
+**Fixed 2026-08-26:** the 512 and 1024 single-size `.ico` files in the Pulsar and Afterglow
+ladders were 6-byte empty shells — a valid ICO header with zero images behind it. ICO's size
+byte caps at 256 and Pillow silently drops larger entries, so any Pillow-written ladder rung
+above 256 produced a shell. Rebuilt as PNG-embedded single-entry icos (w=h=0 convention),
+byte-structure matched to Polaris's IconForge-built ones, and verified by reading the pixels
+back. Measured the other ladders for the same defect: only these two had it.
+
 Everything remaining is a naming issue, not a pixel one.
 
 ---
@@ -82,9 +100,11 @@ Against the nine-rung standard, 29 files.
 | Subject | Files | Missing | Note |
 |---|---|---|---|
 | HQM-Afterglow-Final | 29 | — | complete |
+| HQM-Compendium-Final | 29 | — | complete (generated 2026-08-26 by IconForge, black BMP flatten) |
 | HQM-DocuTale-Final | 29 | — | complete |
 | HQM-IconForge-Final | 29 | — | complete |
 | HQM-Polaris-Final | 29 | — | complete |
+| HQM-Pulsar-Final | 29 | — | complete (added 2026-08-22; its SVG master was removed with the candidate move, regenerable from the mark generator) |
 | HQM-Warpgate-Final | 29 | — | complete |
 | NibbleBloom-Final | 29 | — | complete |
 | VeinsOfNexus-Final | 29 | — | complete |
@@ -97,6 +117,13 @@ Astra's missing rungs were never asked for by a real surface.
 
 ### Other
 
+- **`Projects/Compendium/` carries five files that are not named by the standard at all**:
+  `Base_Blue_Debossed.png`, `Base_Blue_Starchart.png`, `Base_Green_texture.png`,
+  `Codex Image Aug 22, 2026, 08_41_39 PM.png` (spaces -- rule 5) and
+  `exec-e932d024-….png` (a UUID). These are working art, not deliverables; they belong in a
+  scratchpad or `Source/`, not beside the ladder. Untracked, so no history to preserve.
+- `HQM-Compendium-Final_1254x1254.png` is kept beside the ladder as the origin artwork the
+  ladder was generated from. A true size, so rule 4 is satisfied; it is simply not a rung.
 - `HQM-NibbleBloom.png` carries no size. As the company splash version it owes no ladder, but
   rule 4 still wants `_1024x1024`.
 - Folder `Lightspeed/` against project name **LightSpeed**. The filenames are right; the folder
